@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawther Almandhari | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fce7f3; 
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --name-color: #4c1d95; /* Deep Purple */
+            --icon-color: #0891b2; /* Cyan/Teal */
+            --text-desc: #000000; /* Black */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-desc);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none; 
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom Cursor */
+        #cursor-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--name-color);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+        }
+
+        #cursor-ring {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--icon-color);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+            opacity: 0.7;
+        }
+
+        /* Floating Animation for background icon */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.1; }
+            50% { transform: translateY(-30px) rotate(15deg); opacity: 0.2; }
+            100% { transform: translateY(0px) rotate(0deg); opacity: 0.1; }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* Floating Background Icon - Added Back */
+        .moving-icon {
+            position: fixed;
+            top: 25%;
+            right: 10%;
+            font-size: 18rem;
+            color: var(--icon-color);
+            opacity: 0.1;
+            z-index: -1; /* Behind content */
+            animation: float 8s ease-in-out infinite;
+            filter: blur(3px);
+        }
+
+        header {
+            background: rgba(252, 231, 243, 0.9);
+            padding: 1rem 10%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.2rem; font-weight: 900; color: var(--name-color); font-family: 'Poppins', sans-serif; }
+
+        section { padding: 100px 10% 60px; min-height: 100vh; position: relative; z-index: 1; }
+
+        .hero h1 { 
+            font-size: 4.5rem; 
+            font-weight: 900;
+            color: var(--name-color);
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -2px;
+        }
+
+        .hero p { 
+            font-size: 1.2rem; 
+            max-width: 800px; 
+            border-left: 4px solid var(--icon-color);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Skills Styles from picture */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-group {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .skill-group h3 {
+            color: var(--name-color);
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 0.95rem;
+            color: var(--text-desc);
+        }
+
+        .skill-list li::before {
+            content: "\f058";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--icon-color);
+        }
+
+        /* Contact Styles */
+        .contact-info {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2rem;
+            color: var(--text-desc);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .contact-item i {
+            color: var(--icon-color);
+            font-size: 1.8rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-item:hover {
+            color: var(--name-color);
+            transform: translateX(10px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .skills-container { grid-template-columns: 1fr; }
+            body { cursor: auto; }
+            #cursor-dot, #cursor-ring { display: none; }
+            .moving-icon { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor">
+        <div id="cursor-dot"></div>
+        <div id="cursor-ring"></div>
+    </div>
+
+    <i class="fas fa-user-shield moving-icon"></i>
+
+    <header>
+        <div class="logo">KAWTHER.DEV</div>
+        <nav style="display: flex; gap: 20px;">
+            <a href="#about" style="color: #000; text-decoration: none; font-weight: 600; font-size: 0.85rem;">ABOUT</a>
+            <a href="#skills" style="color: #000; text-decoration: none; font-weight: 600; font-size: 0.85rem;">SKILLS</a>
+            <a href="#contact" style="color: #000; text-decoration: none; font-weight: 600; font-size: 0.85rem;">CONTACT</a>
+        </nav>
+    </header>
+
+    <section id="about" class="hero">
+        <h1>Kawther Almandhari</h1>
+        <p>
+            Graduate in <strong>Internet and Electronic Security</strong>. 
+            Passionate about networking and cybersecurity, with strong values of independence, honesty, and commitment. 
+            Seeking to apply and enhance technical skills through learning and practical experience.
+        </p>
+        <a href="mailto:likawther17@gmail.com" style="padding: 15px 35px; background: var(--name-color); color: white; text-decoration: none; border-radius: 10px; font-weight: 700; font-family: 'Poppins', sans-serif;">HIRE ME</a>
+    </section>
+
+    <section id="skills">
+        <h2 style="font-size: 2.5rem; margin-bottom: 40px; color: var(--name-color); font-family: 'Poppins', sans-serif;">Professional Expertise</h2>
+        
+        <div class="skills-container">
+            <div class="skill-group">
+                <h3><i class="fas fa-laptop-code"></i> Computer Skills</h3>
+                <ul class="skill-list">
+                    <li>Cybersecurity awareness and data protection practices</li>
+                    <li>Troubleshooting computer issues, network connectivity, and software installation</li>
+                    <li>Familiar with networking fundamentals (IP addressing, DNS, routers, switches)</li>
+                    <li>Experience using Cisco Packet Tracer and configuring IoT network devices</li>
+                    <li>Programming skills in Java, VB.NET, C++, and HTML</li>
+                    <li>Graphic design, advertisement design, and video editing</li>
+                    <li>Microsoft Office Skills (Word, Excel, PowerPoint)</li>
+                    <li>Monitored IT systems and network traffic to detect and respond to cyber threats</li>
+                    <li>Analyzed logs and utilized security tools to prevent potential security incidents</li>
+                    <li>Solid understanding of Windows operating systems, Microsoft 365 applications</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3><i class="fas fa-users"></i> Personal & Interpersonal Skills</h3>
+                <ul class="skill-list">
+                    <li>Team-oriented and collaborative</li>
+                    <li>Quick learner</li>
+                    <li>Strong problem-solving skills</li>
+                    <li>Reliable and responsible</li>
+                    <li>Adaptable to change</li>
+                    <li>Able to work independently and within a team</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 style="margin-bottom: 30px; color: var(--name-color); font-family: 'Poppins', sans-serif;">Get In Touch</h2>
+        <div class="contact-info">
+            <a href="tel:91711740" class="contact-item" title="Call Me">
+                <i class="fas fa-phone-alt"></i>
+                91711740
+            </a>
+            <a href="mailto:likawther17@gmail.com" class="contact-item" title="Email Me">
+                <i class="fas fa-envelope"></i>
+                likawther17@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/kawther-ali-128376216" target="_blank" class="contact-item" title="LinkedIn Profile">
+                <i class="fab fa-linkedin"></i>
+                LinkedIn Profile
+            </a>
+            <a href="https://github.com/likawther3li" target="_blank" class="contact-item" title="GitHub Portfolio">
+                <i class="fab fa-github"></i>
+                GitHub Portfolio
+            </a>
+        </div>
+    </section>
+
+    <script>
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        document.addEventListener('mousemove', (e) => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            requestAnimationFrame(() => {
+                ring.style.left = e.clientX + 'px';
+                ring.style.top = e.clientY + 'px';
+            });
+        });
+    </script>
+
+</body>
+</html>
